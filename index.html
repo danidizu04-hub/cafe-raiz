@@ -1,0 +1,1388 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Café Raíz — Café de especialidad en Usaquén, Bogotá. Granos de origen único de Huila y Nariño, gastronomía artesanal y un espacio para trabajar y reconectarte.">
+  <title>Café Raíz — Usaquén, Bogotá</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── Brand Tokens ─────────────────────────────────────── */
+    :root {
+      --bg:        #FDFBF7;
+      --fg:        #1F130E;
+      --accent:    #D4A373;
+      --surface:   #E6CCB2;
+      --muted:     #5C3D2E;
+      --fg-light:  rgba(31,19,14,0.65);
+      --white:     #FFFFFF;
+      --shell:     #0E0705;
+
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-body:    'Lato', -apple-system, system-ui, sans-serif;
+
+      --radius-xs:  3px;
+      --radius-sm:  6px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+
+      --shadow-sm:  0 2px 10px rgba(31,19,14,0.06);
+      --shadow-md:  0 8px 36px rgba(31,19,14,0.11);
+      --shadow-lg:  0 20px 64px rgba(31,19,14,0.15);
+
+      --max-w:       1200px;
+      --section-py:  clamp(80px, 10vw, 128px);
+    }
+
+    /* ─── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ─── Typography ─────────────────────────────────────────── */
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    /* ─── Layout ─────────────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 64px);
+    }
+
+    /* ─── Buttons ─────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 30px;
+      border-radius: var(--radius-xs);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 2px solid transparent;
+      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--fg);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.5);
+    }
+    .btn-outline-light:hover {
+      background: var(--white);
+      color: var(--fg);
+      border-color: var(--white);
+    }
+
+    /* ─── Reveal animation ───────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.72s ease, transform 0.72s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.10s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.34s; }
+
+    /* ─── Section anatomy ────────────────────────────────────── */
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(32px, 3.8vw, 54px);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 44px;
+      height: 2px;
+      background: var(--accent);
+      margin-top: 18px;
+    }
+    .section-sub {
+      font-size: clamp(16px, 1.6vw, 18px);
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--fg-light);
+      max-width: 540px;
+      margin-top: 16px;
+    }
+    .section-header { margin-bottom: clamp(48px, 6vw, 80px); }
+
+    /* ═══════════════════════════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 24px 0;
+      transition: padding 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .nav.scrolled {
+      padding: 14px 0;
+      background: rgba(253,251,247,0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(31,19,14,0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      transition: color 0.3s ease;
+    }
+    .nav.scrolled .nav-logo { color: var(--fg); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      transition: color 0.22s ease;
+    }
+    .nav.scrolled .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--accent) !important; }
+
+    .nav-links .nav-cta {
+      background: var(--accent);
+      color: var(--fg) !important;
+      padding: 10px 22px;
+      border-radius: var(--radius-xs);
+    }
+    .nav-links .nav-cta:hover {
+      background: var(--fg) !important;
+      color: var(--accent) !important;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: background 0.3s ease;
+    }
+    .nav.scrolled .nav-hamburger span { background: var(--fg); }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--fg);
+      z-index: 300;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 6vw, 44px);
+      font-weight: 700;
+      color: var(--white);
+      transition: color 0.22s ease;
+    }
+    .nav-mobile a:hover { color: var(--accent); }
+    .nav-mobile .nav-mobile-cta {
+      font-family: var(--font-body) !important;
+      font-size: 14px !important;
+      background: var(--accent);
+      color: var(--fg) !important;
+      padding: 14px 36px;
+      border-radius: var(--radius-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav-close {
+      position: absolute;
+      top: 28px; right: 28px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 36px;
+      line-height: 1;
+      transition: color 0.22s ease;
+    }
+    .nav-close:hover { color: var(--accent); }
+
+    /* ═══════════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&fit=crop&q=80');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.06);
+      transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+    .hero.loaded .hero-bg { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(15,7,3,0.38) 0%,
+        rgba(31,19,14,0.62) 50%,
+        rgba(10,4,1,0.82) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: var(--white);
+      max-width: 740px;
+      padding: 120px 0 80px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero-title {
+      font-size: clamp(52px, 7.5vw, 104px);
+      font-weight: 700;
+      line-height: 1.02;
+      margin-bottom: 28px;
+      color: var(--white);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.4vw, 28px);
+      font-style: italic;
+      font-weight: 400;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 20px;
+      letter-spacing: 0.01em;
+    }
+    .hero-subtitle {
+      font-size: clamp(16px, 1.8vw, 20px);
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.8);
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.45);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      animation: scrollBounce 2.4s ease-in-out infinite;
+      z-index: 1;
+    }
+    .hero-scroll-hint svg { width: 18px; height: 18px; }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.45; }
+      50%       { transform: translateX(-50%) translateY(9px); opacity: 0.9; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SERVICIOS
+    ═══════════════════════════════════════════════════════════ */
+    .servicios {
+      padding: var(--section-py) 0;
+      background: var(--bg);
+    }
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.32s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-img-wrap {
+      overflow: hidden;
+      height: 268px;
+      position: relative;
+    }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .card:hover .card-img { transform: scale(1.06); }
+    .card-body {
+      padding: 28px 30px 32px;
+      background: var(--surface);
+    }
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--fg);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .card-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       MENÚ
+    ═══════════════════════════════════════════════════════════ */
+    .menu-section {
+      padding: var(--section-py) 0;
+      background: var(--bg);
+    }
+
+    /* ─── Hot Product ─────────────────────────── */
+    .hot-product {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: clamp(56px, 7vw, 88px);
+      background: var(--fg);
+    }
+    .hot-product-img-wrap { overflow: hidden; }
+    .hot-product-img {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .hot-product:hover .hot-product-img { transform: scale(1.04); }
+    .hot-product-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(40px, 6vw, 72px);
+      color: var(--white);
+    }
+    .hot-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--fg);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius-xs);
+      margin-bottom: 22px;
+      width: fit-content;
+    }
+    .hot-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .hot-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 28px;
+    }
+    .hot-price {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+
+    /* ─── Menu Tabs ───────────────────────────── */
+    .menu-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--surface);
+      margin-bottom: 44px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .menu-tabs::-webkit-scrollbar { display: none; }
+    .menu-tab {
+      flex-shrink: 0;
+      padding: 14px 28px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg-light);
+      cursor: pointer;
+      transition: color 0.22s ease, border-color 0.22s ease;
+    }
+    .menu-tab:hover { color: var(--fg); }
+    .menu-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    /* ─── Product Cards ─────────────────────── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--surface);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.28s ease, transform 0.28s ease;
+    }
+    .product-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--fg);
+      line-height: 1.3;
+    }
+    .product-desc {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--fg-light);
+      flex: 1;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--surface);
+    }
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .product-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: rgba(31,19,14,0.22);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CONTACTO
+    ═══════════════════════════════════════════════════════════ */
+    .contacto {
+      padding: var(--section-py) 0;
+      background: var(--fg);
+      color: var(--white);
+    }
+    .contacto .section-title { color: var(--white); }
+    .contacto .section-title::after { background: var(--accent); }
+    .contacto .section-sub { color: rgba(255,255,255,0.55); }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(48px, 8vw, 100px);
+      align-items: start;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-top: 8px;
+    }
+    .info-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .info-icon-wrap {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      background: rgba(212,163,115,0.12);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      border: 1px solid rgba(212,163,115,0.2);
+    }
+    .info-icon-wrap svg { width: 18px; height: 18px; }
+    .info-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .info-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.75);
+    }
+    .info-text a {
+      color: inherit;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      transition: color 0.22s, border-color 0.22s;
+    }
+    .info-text a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .form-input, .form-textarea {
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.22s ease, background 0.22s ease;
+    }
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: rgba(255,255,255,0.28);
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.09);
+    }
+    .form-input.error, .form-textarea.error { border-color: #e07878; }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-error {
+      font-size: 11px;
+      color: #e07878;
+      display: none;
+    }
+    .form-error.show { display: block; }
+    .form-submit .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 18px;
+      font-size: 13px;
+    }
+    .form-success {
+      display: none;
+      padding: 22px 24px;
+      background: rgba(212,163,115,0.12);
+      border: 1px solid rgba(212,163,115,0.3);
+      border-radius: var(--radius-md);
+      color: var(--accent);
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .form-success.show { display: block; }
+
+    /* ═══════════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════════ */
+    .footer {
+      background: var(--shell);
+      padding: 44px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .footer-logo:hover { color: var(--accent); }
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+    .footer-socials a {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,0.45);
+      transition: border-color 0.22s, color 0.22s;
+    }
+    .footer-socials a:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-socials svg { width: 15px; height: 15px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       WHATSAPP BUTTON
+    ═══════════════════════════════════════════════════════════ */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 0 rgba(37,211,102,0.4);
+      z-index: 100;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: waPulse 3s ease infinite;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 8px 36px rgba(37,211,102,0.52);
+      animation: none;
+    }
+    .whatsapp-btn svg { width: 30px; height: 30px; fill: #fff; flex-shrink: 0; }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 0 rgba(37,211,102,0.4); }
+      50%       { box-shadow: 0 4px 22px rgba(37,211,102,0.38), 0 0 0 10px rgba(37,211,102,0); }
+    }
+    .wa-tooltip {
+      position: absolute;
+      right: 68px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--fg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .wa-tooltip::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 5px solid transparent;
+      border-right: none;
+      border-left-color: var(--fg);
+    }
+    .whatsapp-btn:hover .wa-tooltip { opacity: 1; }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .servicios-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .contacto-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hot-product { grid-template-columns: 1fr; }
+      .hot-product-img { min-height: 300px; height: 300px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .servicios-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+    }
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .whatsapp-btn { bottom: 22px; right: 18px; width: 52px; height: 52px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-socials { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAV ══════════════════════════════════════════════════ -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Navegación principal">
+    <div class="container nav-inner">
+      <a href="#inicio" class="nav-logo">Café Raíz</a>
+      <ul class="nav-links" role="list">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#contacto" class="nav-cta">Visítanos</a></li>
+      </ul>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile" id="nav-mobile" aria-hidden="true" role="dialog" aria-label="Menú móvil">
+    <button class="nav-close" id="nav-close" aria-label="Cerrar menú">×</button>
+    <a href="#inicio" data-mobile-nav>Inicio</a>
+    <a href="#servicios" data-mobile-nav>Servicios</a>
+    <a href="#menu" data-mobile-nav>Menú</a>
+    <a href="#contacto" data-mobile-nav>Contacto</a>
+    <a href="#contacto" data-mobile-nav class="nav-mobile-cta">Visítanos</a>
+  </div>
+
+  <!-- ══ HERO ══════════════════════════════════════════════════ -->
+  <section class="hero" id="inicio" aria-label="Inicio">
+    <div class="hero-bg" id="hero-bg" role="img" aria-label="Interior de Café Raíz en Usaquén"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal">Café de especialidad · Usaquén, Bogotá</p>
+        <h1 class="hero-title reveal reveal-delay-1">Café <em>Raíz</em></h1>
+        <p class="hero-tagline reveal reveal-delay-2">Del origen a tu taza</p>
+        <p class="hero-subtitle reveal reveal-delay-2">
+          Granos seleccionados de Huila y Nariño. Tostados con precisión. Servidos en el corazón de Usaquén desde 2018.
+        </p>
+        <div class="hero-actions reveal reveal-delay-3">
+          <a href="#menu" class="btn btn-primary">Ver Nuestro Menú</a>
+          <a href="#contacto" class="btn btn-outline-light">Contáctanos</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══ MENÚ ══════════════════════════════════════════════════ -->
+  <section class="menu-section" id="menu" aria-label="Nuestro Menú">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="eyebrow">Lo que servimos</span>
+        <h2 class="section-title">Nuestro Menú</h2>
+        <p class="section-sub">Bebidas de especialidad y repostería artesanal — de la cafetera al paladar, para cada momento del día.</p>
+      </header>
+
+      <!-- Hot Product: Latte Avellana Tostada -->
+      <div class="hot-product reveal">
+        <div class="hot-product-img-wrap">
+          <img class="hot-product-img"
+            src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900&fit=crop&q=85"
+            alt="Latte Avellana Tostada — producto más vendido de Café Raíz"
+            loading="lazy" width="900" height="600">
+        </div>
+        <div class="hot-product-body">
+          <span class="hot-badge">Más Vendido</span>
+          <h3 class="hot-title">Latte Avellana<br>Tostada</h3>
+          <p class="hot-desc">El balance perfecto entre un espresso intenso y leche perfectamente texturizada al vapor, combinados con un toque sutil de sirope artesanal de avellanas europeas.</p>
+          <div class="hot-price">$9.800</div>
+          <a href="#contacto" class="btn btn-primary">Visítanos para probarlo</a>
+        </div>
+      </div>
+
+      <!-- Menu Tabs -->
+      <nav class="menu-tabs" role="tablist" aria-label="Categorías del menú">
+        <button class="menu-tab active" role="tab" aria-selected="true" aria-controls="tab-cafe" id="btn-cafe" data-tab="cafe">☕ Bebidas con Café</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="tab-reposteria" id="btn-reposteria" data-tab="reposteria">🥐 Repostería</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="tab-sin-cafe" id="btn-sin-cafe" data-tab="sin-cafe">🍵 Sin Café</button>
+      </nav>
+
+      <!-- Tab: Bebidas con Café -->
+      <div class="menu-panel active" id="tab-cafe" role="tabpanel" aria-labelledby="btn-cafe">
+        <div class="product-grid">
+          <div class="product-card">
+            <p class="product-name">Espresso Origen Único</p>
+            <p class="product-desc">Una carga concentrada de pura energía. Extraído con precisión artesanal a partir de granos seleccionados de fincas de origen, destacando notas brillantes de frutos rojos y un postgusto prolongado a chocolate amargo.</p>
+            <div class="product-footer">
+              <span class="product-price">$6.500</span>
+              <span class="product-num">01</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Latte Avellana Tostada</p>
+            <p class="product-desc">El balance perfecto entre un espresso intenso y leche perfectamente texturizada al vapor, combinados con un toque sutil de sirope artesanal de avellanas europeas.</p>
+            <div class="product-footer">
+              <span class="product-price">$9.800</span>
+              <span class="product-num">02</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Cold Brew Nitro Infusion</p>
+            <p class="product-desc">Café infusionado en frío durante 18 horas y servido directamente del grifo con nitrógeno. Una bebida increíblemente suave, refrescante y con una capa de crema densa similar a una cerveza artesanal.</p>
+            <div class="product-footer">
+              <span class="product-price">$11.500</span>
+              <span class="product-num">03</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Filtrado en V60 (Café de Autor)</p>
+            <p class="product-desc">Para los verdaderos entusiastas. Una taza limpia, ligera y aromática preparada al momento mediante un método de goteo manual que resalta la acidez cítrica y las notas florales del grano.</p>
+            <div class="product-footer">
+              <span class="product-price">$8.900</span>
+              <span class="product-num">04</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Flat White Tradicional</p>
+            <p class="product-desc">Originario de Australia, este clásico combina un doble shot de ristretto con una capa delgada de microespuma de leche. Menos volumen que un latte, pero con el doble de carácter.</p>
+            <div class="product-footer">
+              <span class="product-price">$8.500</span>
+              <span class="product-num">05</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Repostería -->
+      <div class="menu-panel" id="tab-reposteria" role="tabpanel" aria-labelledby="btn-reposteria">
+        <div class="product-grid">
+          <div class="product-card">
+            <p class="product-name">Croissant de Mantequilla de la Casa</p>
+            <p class="product-desc">Clásico hojaldre francés horneado cada mañana. Dorado y crujiente por fuera, increíblemente aireado y con el punto exacto de mantequilla por dentro. El compañero indiscutible de un buen espresso.</p>
+            <div class="product-footer">
+              <span class="product-price">$7.200</span>
+              <span class="product-num">06</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Cinnamon Roll con Glaseado de Café</p>
+            <p class="product-desc">Esponjoso rollo de canela horneado a la perfección, cubierto con un glaseado ligero infusionado con nuestro propio espresso de la casa. El equilibrio ideal entre dulce y tostado.</p>
+            <div class="product-footer">
+              <span class="product-price">$9.000</span>
+              <span class="product-num">07</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Cookie de Chocolate Amargo y Sal de Mar</p>
+            <p class="product-desc">Galleta rústica, suave y masticable en el centro, cargada con trozos de chocolate oscuro al 70% de cacao y un toque de escamas de sal de mar que realza todos los sabores.</p>
+            <div class="product-footer">
+              <span class="product-price">$6.500</span>
+              <span class="product-num">08</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Tarta Húmeda de Zanahoria y Nueces</p>
+            <p class="product-desc">Una porción generosa de tarta especiada con zanahoria rallada, nueces crujientes y una suave capa de frosting de queso crema con un toque de vainilla natural.</p>
+            <div class="product-footer">
+              <span class="product-price">$12.000</span>
+              <span class="product-num">09</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Brownie de Almendras y Cacao Fudge</p>
+            <p class="product-desc">Denso, húmedo y profundamente chocolatoso, elaborado con harina de almendras y coronado con láminas de almendras tostadas para un contraste crocante perfecto. Sin gluten.</p>
+            <div class="product-footer">
+              <span class="product-price">$8.500</span>
+              <span class="product-num">10</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Sin Café -->
+      <div class="menu-panel" id="tab-sin-cafe" role="tabpanel" aria-labelledby="btn-sin-cafe">
+        <div class="product-grid">
+          <div class="product-card">
+            <p class="product-name">Matcha Latte Ceremonial</p>
+            <p class="product-desc">Té verde matcha de grado ceremonial traído de Japón, batido tradicionalmente y combinado con leche cremosa al vapor. Reconfortante, cargado de antioxidantes y con un perfil herbal muy balanceado.</p>
+            <div class="product-footer">
+              <span class="product-price">$11.800</span>
+              <span class="product-num">11</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Chai Latte de la Casa</p>
+            <p class="product-desc">Mezcla artesanal de té negro infusionado con especias calientes — canela, jengibre, cardamomo, clavo y pimienta dulce — combinada con leche texturizada. El abrazo perfecto para un día frío.</p>
+            <div class="product-footer">
+              <span class="product-price">$10.500</span>
+              <span class="product-num">12</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Iced Hibiscus & Citrus Mocktail</p>
+            <p class="product-desc">Infusión fría de flores de hibisco combinada con zumo fresco de limón, jarabe de menta artesanal y agua con gas. Vibrante, ácida y perfecta para refrescar el paladar.</p>
+            <div class="product-footer">
+              <span class="product-price">$9.500</span>
+              <span class="product-num">13</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <p class="product-name">Frappé de Cacao Puro y Menta</p>
+            <p class="product-desc">Bebida indulgente y helada a base de cacao premium al 60%, licuado con hielo, leche y extracto de menta natural, coronado con crema batida y virutas de chocolate.</p>
+            <div class="product-footer">
+              <span class="product-price">$12.500</span>
+              <span class="product-num">14</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ SERVICIOS ══════════════════════════════════════════════ -->
+  <section class="servicios" id="servicios" aria-label="Nuestros servicios">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="eyebrow">Lo que ofrecemos</span>
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <p class="section-sub">Una experiencia completa que va más allá de una simple taza de café.</p>
+      </header>
+      <div class="servicios-grid">
+
+        <article class="card reveal" aria-label="Café de Especialidad">
+          <div class="card-img-wrap">
+            <img class="card-img"
+              src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&fit=crop&q=80"
+              alt="Taza de café con latte art preparado en Café Raíz"
+              loading="lazy" width="800" height="534">
+          </div>
+          <div class="card-body">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+              <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+            </svg>
+            <h3 class="card-title">Café de Especialidad</h3>
+            <p class="card-desc">Granos de origen único de las mejores regiones cafeteras de Colombia. Espresso, pour-over, cold brew y más, preparados por nuestros baristas certificados SCA.</p>
+          </div>
+        </article>
+
+        <article class="card reveal reveal-delay-1" aria-label="Gastronomía Artesanal">
+          <div class="card-img-wrap">
+            <img class="card-img"
+              src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&fit=crop&q=80"
+              alt="Croissant artesanal y café preparado en Café Raíz"
+              loading="lazy" width="800" height="534">
+          </div>
+          <div class="card-body">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            <h3 class="card-title">Gastronomía Artesanal</h3>
+            <p class="card-desc">Croissants de mantequilla, cheesecake de maracuyá, pandebono y almojábanas — todo horneado a diario en nuestra cocina. El maridaje perfecto para tu café.</p>
+          </div>
+        </article>
+
+        <article class="card reveal reveal-delay-2" aria-label="Espacio de Trabajo">
+          <div class="card-img-wrap">
+            <img class="card-img"
+              src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&fit=crop&q=80"
+              alt="Interior acogedor del café ideal para trabajar en Usaquén"
+              loading="lazy" width="800" height="534">
+          </div>
+          <div class="card-body">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <h3 class="card-title">Espacio de Trabajo</h3>
+            <p class="card-desc">WiFi de alta velocidad, tomas eléctricas en cada mesa y un ambiente tranquilo y luminoso. Perfecto para reuniones, trabajo remoto o simplemente reconectar contigo.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACTO ══════════════════════════════════════════════ -->
+  <section class="contacto" id="contacto" aria-label="Contacto">
+    <div class="container">
+      <div class="contacto-grid">
+
+        <div>
+          <header class="section-header reveal">
+            <span class="eyebrow">Estamos aquí</span>
+            <h2 class="section-title">Visítanos</h2>
+            <p class="section-sub">En el corazón de Usaquén te esperamos con el café listo. Escríbenos o llámanos en cualquier momento.</p>
+          </header>
+          <ul class="info-list reveal" role="list">
+            <li class="info-item">
+              <div class="info-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <p class="info-label">Dirección</p>
+                <p class="info-text">Calle 119B #6-23, Usaquén<br>Bogotá D.C., Colombia</p>
+              </div>
+            </li>
+            <li class="info-item">
+              <div class="info-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+              </div>
+              <div>
+                <p class="info-label">Horarios</p>
+                <p class="info-text">Lun – Vie: 7:00 am – 8:00 pm<br>Sáb – Dom: 8:00 am – 9:00 pm</p>
+              </div>
+            </li>
+            <li class="info-item">
+              <div class="info-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.71 3.43 2 2 0 0 1 3.68 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.15a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="info-label">Teléfono / WhatsApp</p>
+                <p class="info-text"><a href="tel:+573012345678">+57 301 234 5678</a></p>
+              </div>
+            </li>
+            <li class="info-item">
+              <div class="info-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div>
+                <p class="info-label">Correo</p>
+                <p class="info-text"><a href="mailto:hola@caferaiz.com.co">hola@caferaiz.com.co</a></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <form class="contact-form" id="contact-form" novalidate aria-label="Formulario de contacto">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="f-nombre">Nombre</label>
+                <input type="text" id="f-nombre" name="nombre" class="form-input" placeholder="Tu nombre" autocomplete="given-name">
+                <span class="form-error" id="err-nombre" role="alert">Por favor ingresa tu nombre.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-email">Email</label>
+                <input type="email" id="f-email" name="email" class="form-input" placeholder="tu@email.com" autocomplete="email">
+                <span class="form-error" id="err-email" role="alert">Ingresa un email válido.</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-asunto">Asunto</label>
+              <input type="text" id="f-asunto" name="asunto" class="form-input" placeholder="¿En qué podemos ayudarte?">
+              <span class="form-error" id="err-asunto" role="alert">Por favor indica el asunto.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-mensaje">Mensaje</label>
+              <textarea id="f-mensaje" name="mensaje" class="form-textarea" placeholder="Cuéntanos más..."></textarea>
+              <span class="form-error" id="err-mensaje" role="alert">Por favor escribe tu mensaje.</span>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+            </div>
+            <div class="form-success" id="form-success" role="status" aria-live="polite">
+              ¡Gracias por escribirnos! Te respondemos en menos de 24 horas. ☕
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <a href="#inicio" class="footer-logo">Café Raíz</a>
+      <p class="footer-copy">© 2025 Café Raíz. Usaquén, Bogotá.</p>
+      <nav class="footer-socials" aria-label="Redes sociales">
+        <a href="#" aria-label="Instagram de Café Raíz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook de Café Raíz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="TikTok de Café Raíz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ══ WHATSAPP ══════════════════════════════════════════════════ -->
+  <a href="https://wa.me/573012345678?text=Hola%20Caf%C3%A9%20Ra%C3%ADz%2C%20me%20gustar%C3%ADa%20hacer%20una%20pregunta%20%E2%98%95"
+     class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp">
+    <span class="wa-tooltip">¿Tienes alguna duda?</span>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 64); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var hamburger = document.getElementById('nav-hamburger');
+      var navMobile = document.getElementById('nav-mobile');
+      var navClose  = document.getElementById('nav-close');
+
+      function openMobileNav() {
+        navMobile.classList.add('open');
+        navMobile.setAttribute('aria-hidden', 'false');
+        hamburger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMobileNav() {
+        navMobile.classList.remove('open');
+        navMobile.setAttribute('aria-hidden', 'true');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      hamburger.addEventListener('click', openMobileNav);
+      navClose.addEventListener('click', closeMobileNav);
+      document.querySelectorAll('[data-mobile-nav]').forEach(function (el) {
+        el.addEventListener('click', closeMobileNav);
+      });
+
+      var hero = document.querySelector('.hero');
+      window.addEventListener('load', function () { if (hero) hero.classList.add('loaded'); });
+      if (document.readyState === 'complete' && hero) hero.classList.add('loaded');
+
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+        reveals.forEach(function (el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      var form        = document.getElementById('contact-form');
+      var formSuccess = document.getElementById('form-success');
+
+      function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+      function setError(fId, eId, has) {
+        var f = document.getElementById(fId), e = document.getElementById(eId);
+        if (f) f.classList.toggle('error', has);
+        if (e) e.classList.toggle('show', has);
+      }
+
+      ['f-nombre','f-email','f-asunto','f-mensaje'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          el.classList.remove('error');
+          var errEl = document.getElementById('err-' + id.replace('f-', ''));
+          if (errEl) errEl.classList.remove('show');
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nombre  = document.getElementById('f-nombre').value.trim();
+        var email   = document.getElementById('f-email').value.trim();
+        var asunto  = document.getElementById('f-asunto').value.trim();
+        var mensaje = document.getElementById('f-mensaje').value.trim();
+        var valid   = true;
+
+        setError('f-nombre',  'err-nombre',  !nombre);          if (!nombre)           valid = false;
+        setError('f-email',   'err-email',   !isEmail(email));  if (!isEmail(email))   valid = false;
+        setError('f-asunto',  'err-asunto',  !asunto);          if (!asunto)           valid = false;
+        setError('f-mensaje', 'err-mensaje', !mensaje);         if (!mensaje)          valid = false;
+
+        if (valid) {
+          form.style.display = 'none';
+          formSuccess.classList.add('show');
+          formSuccess.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.menu-tab');
+      var panels = document.querySelectorAll('.menu-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          panels.forEach(function (p) { p.classList.remove('active'); });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          var panel = document.getElementById('tab-' + target);
+          if (panel) panel.classList.add('active');
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
